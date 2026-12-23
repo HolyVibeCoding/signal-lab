@@ -1,0 +1,6 @@
+{
+  "name": "Signal Lab",
+  "description": "Unified tactical telemetry and analysis studio: Window Trace OSINT locator, Lip Motion Lab, LAPLACE Physics & Audio Replay, Acoustic Radar, and EagleEye Recon Camera.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
