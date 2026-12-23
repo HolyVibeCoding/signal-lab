@@ -2,7 +2,7 @@
 
 Monochrome tactical telemetry, visual forensics, acoustics, gaze tracking, and gyroscope-free navigation suite.
 
-**Live Website:** [ais-pre-aix5d26qhtkxwnaubnhy62-1055692357623.europe-west2.run.app](https://ais-pre-aix5d26qhtkxwnaubnhy62-1055692357623.europe-west2.run.app)
+**Live Website:** [holyvibecoding.github.io/signal-lab](https://holyvibecoding.github.io/signal-lab/)
 
 ## Modules
 
