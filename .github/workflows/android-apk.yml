@@ -29,9 +29,9 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci --legacy-peer-deps --no-audit --no-fund
           else
-            npm install --no-audit --no-fund
+            npm install --legacy-peer-deps --no-audit --no-fund
           fi
 
       - name: Build web assets
@@ -41,7 +41,7 @@ jobs:
 
       - name: Install Capacitor & sync Android project
         run: |
-          npm install --no-save @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
           if [ ! -d "android" ]; then
             npx cap add android
           fi
