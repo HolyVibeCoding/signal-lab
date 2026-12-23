@@ -1,58 +1,46 @@
 # Signal Lab
 
-Монохромна чорно-біла платформа для тактильної телеметрії, OSINT-аналізу, криміналістики зображень, акустики, трекінгу погляду та навігації без гіроскопа (UK / RU / EN).
+Monochrome tactical telemetry, visual forensics, acoustics, gaze tracking, and gyroscope-free navigation suite.
 
-## Вебсайт і завантаження
+**Live Website:** [ais-pre-aix5d26qhtkxwnaubnhy62-1055692357623.europe-west2.run.app](https://ais-pre-aix5d26qhtkxwnaubnhy62-1055692357623.europe-west2.run.app)
 
-- **Live Web App (із повним AI-бекендом):** https://ais-pre-aix5d26qhtkxwnaubnhy62-1055692357623.europe-west2.run.app
-- **GitHub Pages (статична веб-версія):** `https://holyvibecoding.github.io/<repo-name>/` *(заміни `<repo-name>` на назву цього репозиторію після ввімкнення GitHub Pages)*
-- **Android APK:** вкладка **Actions** → **Build Android APK** → **Artifacts** → `signal-lab-debug-apk`
+## Modules
 
----
+| Module | Description |
+| :--- | :--- |
+| **Window Trace** | Dual-view OSINT geolocation (full frame + ROI), Sobel contour blueprint, reasoning path, coordinate map, and UK/RU/EN PDF report export. |
+| **Forensics** | Magnifying loupe, zoom, invert, mirror, grayscale, contrast/brightness, brightness histogram, OCR, and UK/RU/EN PDF report export. |
+| **Lip Motion** | Muted video analysis with adjustable mouth ROI, motion energy readout, and articulation hypotheses. |
+| **LAPLACE** | Coin flip and dice throw physics simulator with microphone impact detection and audio replay. |
+| **Acoustic** | 60 FPS frequency spectrum, waterfall display, impact counter, active sonar ping, and 4s audio capture for AI classification. |
+| **EagleEye** | Real-time tactical camera filters (Day, Low-light, Thermal, Outline) with on-demand object detection bounding boxes. |
+| **Gaze Studio** | Embedded [Gaze Overlay Studio v2.0.0](https://github.com/HolyVibeCoding/gaze-overlay-studio): MediaPipe FaceLandmarker, 468-vertex 3D face/eye models, Heatmap, Scanpath, AOI, PERCLOS, video capture, and CSV/PNG/OBJ export. |
+| **Beacon** | Integrated [ESP V2](https://github.com/HolyVibeCoding/espv2): Map, Beacon, and Route log with dead-reckoning and optical turn tracking for devices without a gyroscope, synced via Firebase. |
 
-## Модулі
+## GitHub Actions
 
-1. **Window Trace** — OSINT-геолокація: dual-view (повний кадр + ROI), контурний скан Sobel, координатна карта, хід міркувань і експорт **PDF-звітів (UK / RU / EN)**.
-2. **Forensics** — інспектор деталей: лупа, зум, інверсія, дзеркало, Ч/Б, контраст/яскравість, гістограма, OCR і **PDF-звіти (UK / RU / EN)**.
-3. **Lip Motion** — аналіз відео без звуку: виділення зони губ, шкала енергії руху та гіпотези артикуляції.
-4. **LAPLACE** — фізика підкидання монетки та кубика з аудіо-повтором і фіксацією ударів.
-5. **Acoustic** — 60 FPS спектр частот, водопад, лічильник тапів, активний сонар-пінг і 4-секундний запис для AI-класифікації.
-6. **EagleEye** — тактична live-камера з режимами День / Ніч / Тепло / Контур і скануванням кадрів із bounding boxes.
-7. **Gaze Studio** — інтегрований **Gaze Overlay Studio v2.0.0** ([HolyVibeCoding/gaze-overlay-studio](https://github.com/HolyVibeCoding/gaze-overlay-studio)): MediaPipe FaceLandmarker, 3D-модель обличчя й ока (468 вершин), Heatmap, Scanpath, AOI, PERCLOS, запис відео та експорт CSV / PNG / OBJ.
-8. **Beacon** — інтегрований **ESP V2** ([HolyVibeCoding/espv2](https://github.com/HolyVibeCoding/espv2)): Мапа, Маяк, Маршрут, dead-reckoning та оптичний поворот для смартфонів без гіроскопа (наприклад, Samsung A04) із синхронізацією через Firebase.
+- **GitHub Pages** (`.github/workflows/pages.yml`) — Builds `dist/` with the repository base path and deploys to GitHub Pages on every push to `main`. Enable once under **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- **Android APK** (`.github/workflows/android-apk.yml`) — Packages the app with Capacitor 7 (Java 21), injects camera, microphone, location, and sensor permissions into `AndroidManifest.xml`, and uploads `app-debug.apk` as the `signal-lab-debug-apk` artifact (30-day retention).
 
----
-
-## Автоматична збірка (GitHub Actions)
-
-У репозиторії налаштовані два workflow:
-
-- **`.github/workflows/pages.yml`** — збирає статичний сайт (`dist/`) із правильним `VITE_BASE=/<repo-name>/` та публікує його на **GitHub Pages**.
-  - Щоб увімкнути: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-- **`.github/workflows/android-apk.yml`** — пакує додаток через **Capacitor 7** (Java 21), автоматично додає дозволи камери, мікрофона, GPS і сенсорів в `AndroidManifest.xml` та збирає `app-debug.apk`.
-  - Після пушу у `main` або ручного запуску (**Actions → Build Android APK → Run workflow**) APK доступний в артефактах 30 днів.
-
-> **Важливо про AI та Firebase:**
-> - На статичному **GitHub Pages** і в локальному **APK** автономно працюють усі клієнтські модулі: лупа, Sobel-контури, Acoustic-спектр/сонар, LAPLACE-фізика, Gaze Studio v2.0.0 і Beacon ESP V2.
-> - Для AI-ендпоінтів (`/api/*`) потрібен запущений Node/Express сервер (`server.ts`) зі змінною середовища `GEMINI_API_KEY`. Повна версія з сервером доступна за посиланням **Live Web App** вище.
-> - Для роботи Google Sign-In у модулі **Beacon** на новому домені (GitHub Pages або прев’ю) додайте цей домен у **Firebase Console → Authentication → Settings → Authorized domains**.
-
----
-
-## Локальний запуск
+## Local Development
 
 ```bash
 npm install
 cp .env.example .env
-# Вкажіть GEMINI_API_KEY у .env
+# Set GEMINI_API_KEY in .env
 npm run dev
 ```
 
-Додаток відкриється на `http://localhost:3000`.
+Open `http://localhost:3000`.
 
-### Команди
+### Scripts
 
-- `npm run dev` — запуск dev-сервера (Express + Vite)
-- `npm run build` — продакшн-збірка у `dist/`
-- `npm run lint` — перевірка типів TypeScript (`tsc --noEmit`)
-- `npm start` — запуск зібраного сервера
+- `npm run dev` — Start Express + Vite dev server
+- `npm run build` — Build static frontend to `dist/`
+- `npm run lint` — Type-check with `tsc --noEmit`
+- `npm start` — Run production server (`server.ts`)
+
+## Deployment Notes
+
+- All client-side modules work standalone on GitHub Pages and inside the Android APK. AI analysis routes (`/api/*`) require the Express server (`server.ts`) with `GEMINI_API_KEY`.
+- To use Google Sign-In inside **Beacon** on a new domain, add that domain to **Firebase Console → Authentication → Settings → Authorized domains**.
