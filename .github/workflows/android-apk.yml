@@ -37,6 +37,7 @@ jobs:
       - name: Build web assets
         env:
           VITE_BASE: ./
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
         run: npm run build
 
       - name: Install Capacitor & sync Android project

@@ -42,6 +42,7 @@ jobs:
       - name: Build static web app for GitHub Pages
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
         run: |
           npm run build
           touch dist/.nojekyll
