@@ -28,7 +28,7 @@ import { LaplaceModule } from './components/LaplaceModule';
 import { AcousticModule } from './components/AcousticModule';
 import { EagleEyeModule } from './components/EagleEyeModule';
 import { GazeStudioModule } from './components/GazeStudioModule';
-import EspV2App from './espv2/EspV2App';
+import { BeaconModule } from './components/BeaconModule';
 
 const MODULES: ModuleId[] = [
   'window-trace',
@@ -237,7 +237,7 @@ export default function App() {
           />
         )}
 
-        {activeModule === 'beacon-esp' && <EspV2App />}
+        {activeModule === 'beacon-esp' && <BeaconModule language={language} />}
       </main>
 
       {drawerOpen && (
